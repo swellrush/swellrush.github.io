@@ -23,7 +23,8 @@ nav a:hover,nav a[aria-current]{background:#04303b99}
 .lang summary::-webkit-details-marker{display:none}
 .lang summary:hover,.lang[open] summary{background:var(--sun)}
 .lang ul{position:absolute;z-index:9;right:0;top:calc(100% + 8px);margin:0;padding:8px;list-style:none;width:max-content;background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 14px 40px #021a2166;display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.lang li a{display:block;padding:10px 14px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none}
+.flag{flex:none;border-radius:3px;box-shadow:0 0 0 1px #04303b33}
+.lang li a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none}
 .lang li a:hover{background:#e3f7f6}.lang li a[aria-current]{background:var(--sun)}
 
 .hero{position:relative;min-height:max(620px,100svh);display:grid;align-content:center;gap:clamp(18px,3vh,34px);padding:96px var(--side) 120px;isolation:isolate}
@@ -138,3 +139,11 @@ fieldset label{font-size:13px}fieldset{gap:0 6px}fieldset label img{border-radiu
 }
 @media(max-aspect-ratio:1/1) and (min-width:600px){.hero{grid-template-rows:auto auto minmax(330px,46svh) auto}.hero picture img{object-position:52% 100%}}
 @media(prefers-reduced-motion:reduce){.stage figure{transition:none}}
+
+/* Japonca ve Korece: yatık yazı yok, sözcükler ortadan bölünmez */
+:lang(ja) :is(h1,h2,h3,b,.soon),:lang(ko) :is(h1,h2,h3,b,.soon){font-style:normal;letter-spacing:0}
+:lang(ko) body{word-break:keep-all}:lang(ja) :is(h1,h2,h3){word-break:auto-phrase;line-break:strict}
+:lang(de) :is(h1,h2,h3){hyphens:auto}
+@media(max-width:350px){.top nav a{padding:10px 6px;font-size:14px;white-space:nowrap}.lang summary{font-size:14px;padding:8px 10px;gap:5px}.lang li a{padding:10px 9px;gap:8px;font-size:15px}h2{font-size:29px}.soon{white-space:normal;font-size:17px}}
+h1,h2,h3,p,a{overflow-wrap:break-word}
+fieldset label span{hyphens:auto;overflow-wrap:anywhere;min-width:0;max-width:100%}
