@@ -14,12 +14,17 @@ a{color:inherit}
 .top{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--side)}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:20px}
 .mark img{width:44px;height:44px;border-radius:11px}
-.home .top .mark{visibility:hidden}
+.top nav{margin-left:auto}
 nav{display:flex;flex-wrap:wrap;gap:4px}
 nav a{padding:10px 14px;text-decoration:none;font-weight:700;font-size:16px;border-radius:99px}
 nav a:hover,nav a[aria-current]{background:#04303b99}
-.lang{background:#fff;color:var(--ink)}
-.lang:hover{background:var(--sun)!important}
+.lang{position:relative;flex:none}
+.lang summary{list-style:none;display:flex;align-items:center;gap:7px;cursor:pointer;background:#fff;color:var(--ink);font-weight:800;font-size:16px;padding:9px 14px;border-radius:99px}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary:hover,.lang[open] summary{background:var(--sun)}
+.lang ul{position:absolute;z-index:9;right:0;top:calc(100% + 8px);margin:0;padding:8px;list-style:none;width:max-content;background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 14px 40px #021a2166;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.lang li a{display:block;padding:10px 14px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none}
+.lang li a:hover{background:#e3f7f6}.lang li a[aria-current]{background:var(--sun)}
 
 .hero{position:relative;min-height:max(620px,100svh);display:grid;align-content:center;gap:clamp(18px,3vh,34px);padding:96px var(--side) 120px;isolation:isolate}
 .hero picture{position:absolute;inset:0;z-index:-1}
@@ -114,15 +119,22 @@ fieldset label{font-size:13px}fieldset{gap:0 6px}fieldset label img{border-radiu
 .stage{height:min(120vw,80svh)}
 .end{grid-template-columns:1fr}
 .end img{width:78%}
-.mark{font-size:18px}.page .mark{width:100%}.top{padding-block:14px}.page .top{flex-wrap:wrap;gap:8px}.page .top nav{margin-left:-14px}
-nav a{padding:10px 12px}
+.mark{font-size:18px}.top{padding-block:14px}.top{gap:6px}.top nav a[href="index.html"]{display:none}
+.top nav{flex-wrap:nowrap}.top nav a{padding:10px 9px;font-size:15px}.lang summary{font-size:15px;padding:9px 12px}
+.home .top nav{margin-left:-9px;margin-right:auto}
 .soon{font-size:17px;padding:13px 20px;white-space:nowrap}
 }
-@media(max-width:480px){.phones figure{flex-basis:70vw}.home .top .mark{display:none}.home .top nav{width:100%;justify-content:flex-end}.row,.hats .row,.drinks .row{grid-template-columns:repeat(4,1fr);gap:16px 10px}}
+@media(max-width:480px){.phones figure{flex-basis:70vw}.top .mark{font-size:0;gap:0}.row,.hats .row,.drinks .row{grid-template-columns:repeat(4,1fr);gap:16px 10px}}
+/* dik ekran: sahne üstte, yazı altında; hiçbiri ötekinin üstüne binmez */
 @media(max-aspect-ratio:1/1){
-.hero{align-content:space-between;justify-items:center;text-align:center;padding:84px var(--side) 40px;min-height:max(680px,96svh)}
-.logo{width:min(82vw,42svh);margin:0}
-.hero picture img{object-position:50% 45%}
-.hero{background:var(--deep)}.hero picture{bottom:17%}.hero picture::after{background:linear-gradient(0deg,var(--deep) 1%,#04303b99 16%,#04303b00 34%),linear-gradient(180deg,#04303bcc,#04303b00 17%)}.say .soon{margin-top:18px}
+.hero{display:grid;grid-template:auto auto minmax(250px,40svh) auto/minmax(0,1fr);gap:0;padding:0;min-height:0;background:var(--deep);text-align:center;justify-items:center}
+.hero .top{position:relative;grid-area:1/1;width:100%;padding:12px var(--side)}
+.hero picture{position:relative;inset:auto;grid-area:1/1/4/2;width:100%}
+.hero picture img{position:absolute;object-position:50% 40%}
+.hero picture::after{background:linear-gradient(0deg,var(--deep),#04303b00 16%),linear-gradient(180deg,#04303bd9,#04303b00 26%)}
+.logo{grid-area:2/1;width:min(66vw,34svh,460px);margin:4px 0 0}
+.say{grid-area:4/1;padding:6px var(--side) 36px}
+.say .soon{margin-top:18px}
 }
+@media(max-aspect-ratio:1/1) and (min-width:600px){.hero{grid-template-rows:auto auto minmax(330px,46svh) auto}.hero picture img{object-position:52% 100%}}
 @media(prefers-reduced-motion:reduce){.stage figure{transition:none}}
